@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Pika",
+  "productName": "Meerkat",
   "version": "0.1.0",
-  "identifier": "com.seepine.pika-desktop",
+  "identifier": "com.seepine.meerkat",
   "build": {
     "beforeDevCommand": "bun run dev",
     "devUrl": "http://localhost:2420",
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "Pika",
+        "title": "Meerkat",
         "width": 1200,
         "height": 800,
         "center": true,
@@ -42,9 +42,9 @@
     "publisher": "Vitaleap",
     "copyright": "© 2026 Vitaleap",
     "category": "Productivity",
-    "shortDescription": "Pika Desktop - AI Agent",
-    "longDescription": "Pika 是一个开源桌面 Agent 应用，提供本地化的 AI 助手能力。",
-    "homepage": "https://github.com/vitaleap/pika-desktop",
+    "shortDescription": "Meerkat - 状态栏监控聚合器",
+    "longDescription": "Meerkat 是一个常驻状态栏的 Uptime Kuma 状态页聚合器：把多个状态页收敛成一个图标，只在异常与恢复时通知你。",
+    "homepage": "https://github.com/vitaleap/meerkat",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -57,9 +57,9 @@
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDdGQUIxMzk0NzRDRDM0RDMKUldUVE5NMTBsQk9yZi9tYnQ0NnZsMzg0NThGVUpjOWlIM3VEZG1tYXNzaHRtMjRXL3gvbVVXOG0K",
       "endpoints": [
-        "https://gh-proxy.com/https://github.com/vitaleap/pika-desktop/releases/latest/download/latest.json",
-        "https://ghfast.top/https://github.com/vitaleap/pika-desktop/releases/latest/download/latest.json",
-        "https://github.com/vitaleap/pika-desktop/releases/latest/download/latest.json"
+        "https://gh-proxy.com/https://github.com/vitaleap/meerkat/releases/latest/download/latest.json",
+        "https://ghfast.top/https://github.com/vitaleap/meerkat/releases/latest/download/latest.json",
+        "https://github.com/vitaleap/meerkat/releases/latest/download/latest.json"
       ],
       "windows": {
         "installMode": "passive"

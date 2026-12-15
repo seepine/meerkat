@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    pika_desktop_lib::run()
+    meerkat_lib::run()
 }

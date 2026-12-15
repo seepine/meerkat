@@ -1,6 +1,6 @@
 import type { Ref } from 'vue'
 
-const keyPrefix = import.meta.env['VITE_CACHE_PREFIX'] || 'pika'
+const keyPrefix = import.meta.env['VITE_CACHE_PREFIX'] || 'meerkat'
 
 const getStorage = (isSession: boolean): Storage =>
   isSession ? window.sessionStorage : window.localStorage

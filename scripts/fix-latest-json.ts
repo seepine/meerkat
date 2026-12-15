@@ -16,7 +16,7 @@
  *
  * 环境变量：
  *   GITHUB_REF_NAME   tag 名，如 v0.1.9
- *   GITHUB_REPOSITORY 仓库，如 vitaleap/pika-desktop
+ *   GITHUB_REPOSITORY 仓库，如 vitaleap/meerkat
  *   GH_TOKEN          有 release assets 读写权限的 PAT
  */
 

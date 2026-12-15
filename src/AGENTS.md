@@ -53,7 +53,7 @@ bun run build        # vue-tsc --noEmit && vite build
 - `src/pages/` 下的 `.vue` 文件自动生成路由，例如 `pages/index.vue` → `/`、`pages/about.vue` → `/about`。
 - `**/components/*` 下的文件不会生成路由。
 - 页面通过 `definePage()` 声明元信息（`title`、`layout`、`keepAlive`、`authRequired`），类型定义见 `src/router/index.ts` 的 `RouteMeta`。
-- `document.title` 由全局守卫根据 `meta.title` 统一设置为 `标题 - Pika`。
+- `document.title` 由全局守卫根据 `meta.title` 统一设置为 `标题 - Meerkat`。
 - 布局装配、`layout` 匹配规则等细节见 [`.agents/docs/web/router.md`](../.agents/docs/web/router.md)。
 
 ## 编码约定
@@ -62,7 +62,7 @@ bun run build        # vue-tsc --noEmit && vite build
 - 未使用变量以 `_` 开头可豁免（`noUnusedLocals` / `noUnusedParameters`）。
 - 组件允许单词命名（如 `index.vue`）。
 - 状态模块在 `src/stores/` 下按功能拆分子目录，store 内优先使用 setup 语法（`defineStore('name', () => {})`）。
-- 需要持久化的状态使用 `@/utils/storage` 的 `useStorage`（默认 localStorage，键前缀取 `VITE_CACHE_PREFIX`，缺省为 `pika`，可传 `isSession` 改用 sessionStorage）。
+- 需要持久化的状态使用 `@/utils/storage` 的 `useStorage`（默认 localStorage，键前缀取 `VITE_CACHE_PREFIX`，缺省为 `meerkat`，可传 `isSession` 改用 sessionStorage）。
 
 ## 样式与主题
 

@@ -2,7 +2,7 @@ import { invoke } from '@tauri-apps/api/core'
 
 /**
  * 重写浏览器 console，把 log/info/warn/error/debug 同步转发到后端 tauri-plugin-log。
- * 后端会把前后端日志写到同一个 `%APPDATA%/<bundle-id>/logs/pika.log` 文件里，
+ * 后端会把前后端日志写到同一个 `%APPDATA%/<bundle-id>/logs/meerkat.log` 文件里，
  * 前端消息自动带 `webview` 前缀以区分来源。
  *
  * 必须在应用最早处（main.ts 顶部）调用，且 await 完成后再挂载 Vue。

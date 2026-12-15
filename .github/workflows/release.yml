@@ -90,14 +90,14 @@ jobs:
           if [ -z "$(printf '%s' "$notes" | tr -d '[:space:]')" ]; then
             notes="No changes were classified as Features or Bug Fixes in this release."
           fi
-          # 下载链接前缀：https://github.com/<repo>/releases/download/<tag>/Pika_<version>_...
+          # 下载链接前缀：https://github.com/<repo>/releases/download/<tag>/Meerkat_<version>_...
           # 这里只列出最通用且文件名命名稳定的几种 bundle，避免 deb/rpm/AppImage
           # 之间 amd64/x86_64、arm64/aarch64 命名不一致导致链接 404。
           # 注意：github.ref_name 带 v 前缀（如 v0.1.10），但 releaseAssetNamePattern 的
           # [version] 来自 Cargo.toml 的 version，是去 v 的（如 0.1.10），要对应实际资产名。
           tag="${{ github.ref_name }}"
           version="${tag#v}"
-          download_base="https://github.com/${{ github.repository }}/releases/download/${tag}/Pika_${version}"
+          download_base="https://github.com/${{ github.repository }}/releases/download/${tag}/Meerkat_${version}"
           {
             echo 'body<<RELEASE_NOTES_EOF'
             printf '%s\n\n' "$notes"
@@ -119,11 +119,11 @@ jobs:
             echo '## macOS 安装提示'
             echo '如果打开应用时提示：'
             echo ''
-            echo '> “Pika.app”已损坏，无法打开。 你应该将它移到废纸篓。'
+            echo '> “Meerkat.app”已损坏，无法打开。 你应该将它移到废纸篓。'
             echo ''
             echo '请在终端执行以下命令后重新打开：'
             echo '```bash'
-            echo 'sudo xattr -r -d com.apple.quarantine /Applications/Pika.app'
+            echo 'sudo xattr -r -d com.apple.quarantine /Applications/Meerkat.app'
             echo '```'
             echo 'RELEASE_NOTES_EOF'
           } >> "$GITHUB_OUTPUT"

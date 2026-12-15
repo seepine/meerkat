@@ -8,7 +8,7 @@ import { useThemeStore } from '@/stores/theme'
 import { setupConsoleBridge } from '@/utils/log'
 
 // 在最早阶段接管 console.log/info/warn/error/debug，转发到后端日志文件
-// （%APPDATA%/com.seepine.pika-desktop/logs/pika.log），原始行为保留不变。
+// （%APPDATA%/com.seepine.meerkat/logs/meerkat.log），原始行为保留不变。
 setupConsoleBridge()
 
 const app = createApp(App)

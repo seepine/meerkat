@@ -4,7 +4,7 @@ import { openUrl } from '@tauri-apps/plugin-opener'
 import { getCurrentWebviewWindow } from '@tauri-apps/api/webviewWindow'
 import { invoke } from '@tauri-apps/api/core'
 import type { UpdateMetadata } from '@/stores/update'
-import vueLogo from '@/assets/vue.svg'
+import meerkatLogo from '@/assets/meerkat.svg'
 
 definePage({
   meta: {
@@ -103,15 +103,15 @@ const promptText = computed(() => {
   const latest = meta.value?.latestVersion
   const current = meta.value?.currentVersion
   if (latest && current) {
-    return `Pika ${latest} 已发布，您现在的版本是${current}。要现在更新吗？`
+    return `Meerkat ${latest} 已发布，您现在的版本是${current}。要现在更新吗？`
   }
   if (latest) {
-    return `Pika ${latest} 已发布。要现在更新吗？`
+    return `Meerkat ${latest} 已发布。要现在更新吗？`
   }
   if (current) {
-    return `Pika 有新版本可用，您当前的版本是${current}。要现在更新吗？`
+    return `Meerkat 有新版本可用，您当前的版本是${current}。要现在更新吗？`
   }
-  return 'Pika 有新版本可用，要现在更新吗？'
+  return 'Meerkat 有新版本可用，要现在更新吗？'
 })
 
 async function handleLater() {
@@ -136,12 +136,12 @@ async function handleInstall() {
     <main class="flex-1 min-h-0 flex flex-row gap-4 p-4">
       <!-- 应用图标 -->
       <aside class="w-14 h-14 mx-4 pt-2 flex-shrink-0 rounded-2xl flex items-center justify-center">
-        <img :src="vueLogo" alt="Pika" class="w-full h-full" />
+        <img :src="meerkatLogo" alt="Meerkat" class="w-full h-full" />
       </aside>
 
       <!-- 内容 -->
       <div class="flex-1 flex flex-col gap-1 pb-1 overflow-hidden select-none">
-        <h2 class="font-bold text-base m-0 leading-tight">新版本的 Pika 已经发布</h2>
+        <h2 class="font-bold text-base m-0 leading-tight">新版本的 Meerkat 已经发布</h2>
         <p class="leading-relaxed text-xs">
           {{ promptText }}
         </p>

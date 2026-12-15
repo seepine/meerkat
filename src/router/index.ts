@@ -52,7 +52,7 @@ declare module 'vue-router' {
 }
 
 const setDocumentTitle = (title?: string) => {
-  document.title = title ? `${title} - Pika` : 'Pika'
+  document.title = title ? `${title} - Meerkat` : 'Meerkat'
 }
 
 router.beforeEach((to) => {
