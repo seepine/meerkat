@@ -8,6 +8,10 @@
 
 Meerkat 是一个基于 Tauri 2 的常驻状态栏应用：前端为 Vue 3 + TypeScript 的 WebView 界面，桌面端为 Rust 实现的 Tauri 宿主。用于聚合多个 Uptime Kuma 公开状态页的状态。
 
+### 产品需求
+
+请查看 [prd](./docs/prd.md)
+
 ### 项目结构
 
 ```ini
