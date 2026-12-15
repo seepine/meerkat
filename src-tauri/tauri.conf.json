@@ -73,7 +73,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDdGQUIxMzk0NzRDRDM0RDMKUldUVE5NMTBsQk9yZi9tYnQ0NnZsMzg0NThGVUpjOWlIM3VEZG1tYXNzaHRtMjRXL3gvbVVXOG0K",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDY0NTk5QjY4MzBCNTlEQUEKUldTcW5iVXdhSnRaWkZyL0VuRG4xZStXNDZxVnYzYzMwN1cySFRFK0R2bk4rMTBkWG9GdE5oK2oK",
       "endpoints": [
         "https://gh-proxy.com/https://github.com/vitaleap/meerkat/releases/latest/download/latest.json",
         "https://ghfast.top/https://github.com/vitaleap/meerkat/releases/latest/download/latest.json",
