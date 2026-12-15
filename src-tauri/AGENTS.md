@@ -13,7 +13,16 @@
 src-tauri/
 ├── src/
 │   ├── main.rs        # 二进制入口，仅调用 lib 的 run()
-│   └── lib.rs         # 应用装配与 #[tauri::command] 命令定义
+│   ├── lib.rs         # 应用装配、插件与窗口事件，注册 #[tauri::command]
+│   ├── commands.rs    # 暴露给前端的 Tauri 命令
+│   ├── model.rs       # 平台、快照、设置与视图数据模型
+│   ├── kuma.rs        # Uptime Kuma URL 解析、抓取与状态归一化
+│   ├── store.rs       # state.json 原子读写
+│   ├── events.rs      # 状态跃迁、未恢复记录与通知汇总
+│   ├── poller.rs      # 单平台轮询核心
+│   ├── service.rs     # 轮询调度、状态广播与通知发送
+│   ├── windows.rs     # 状态栏面板窗口定位与尺寸
+│   └── updater.rs     # 自动更新流程
 ├── capabilities/
 │   └── default.json   # 主窗口的权限声明
 ├── icons/             # 应用图标（多平台）
@@ -41,7 +50,7 @@ cd src-tauri && cargo fmt
 
 ## 约定
 
-- **业务逻辑写在 `lib.rs`**，`main.rs` 保持为最小入口，便于后续支持移动端入口。
+- **业务逻辑按模块放在 `src/`**，`lib.rs` 负责应用装配、插件、窗口事件与命令注册；`main.rs` 保持为最小入口，便于后续支持移动端入口。
 - 新增命令使用 `#[tauri::command]`，并在 `run()` 的 `invoke_handler(tauri::generate_handler![...])` 中注册。
 - 命令参数与返回值需可序列化（`serde`）。
 - 新增插件时：在 `Cargo.toml` 添加依赖 → 在 `run()` 中 `.plugin(...)` 注册 → 在 `capabilities/default.json` 中补充 `permissions`。
@@ -56,5 +65,5 @@ cd src-tauri && cargo fmt
 
 ## 前端联调
 
-- 前端通过 `invoke('命令名', { 参数 })` 调用命令，示例见 `../src/pages/index.vue` 的 `greet`。
+- 前端通过 `invoke('命令名', { 参数 })` 调用命令，命令定义见 `src/commands.rs`，前端调用示例见 `../src/stores/app/index.ts`。
 - 命令签名或参数变更时，同步更新前端调用处与相关类型。

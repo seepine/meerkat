@@ -38,6 +38,7 @@ export default defineConfig(() => ({
     rolldownOptions: {
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
+        panel: fileURLToPath(new URL('./panel.html', import.meta.url)),
         update: fileURLToPath(new URL('./update.html', import.meta.url)),
       },
       output: {

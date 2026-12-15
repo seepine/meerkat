@@ -12,11 +12,29 @@
   "app": {
     "windows": [
       {
+        "label": "main",
         "title": "Meerkat",
-        "width": 1200,
-        "height": 800,
+        "width": 900,
+        "height": 640,
         "center": true,
-        "visible": true
+        "resizable": true,
+        "visible": false
+      },
+      {
+        "label": "panel",
+        "url": "panel.html",
+        "title": "Meerkat",
+        "width": 360,
+        "height": 480,
+        "resizable": false,
+        "maximizable": false,
+        "minimizable": false,
+        "fullscreen": false,
+        "decorations": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "shadow": true,
+        "visible": false
       },
       {
         "label": "update",

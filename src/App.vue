@@ -23,6 +23,12 @@ import { toMerged } from 'es-toolkit'
 const themeStore = useThemeStore()
 themeStore.init()
 
+const appStore = useAppStore()
+watch(
+  () => appStore.settings.theme,
+  (theme) => themeStore.setMode(theme),
+)
+
 // 全局右键守卫：仅放行选中文本与带 href 的链接
 useContextMenuGuard().enable()
 
@@ -135,6 +141,7 @@ onMounted(async () => {
 html {
   --n-primary-color: #165dff;
   --n-bg-color: #fff;
+  --n-text-color: #0f0f0f;
   color: #0f0f0f;
   background-color: #f6f6f6;
 }
@@ -142,6 +149,7 @@ html {
 html[theme-mode='dark'] {
   --n-primary-color: #3c7eff;
   --n-bg-color: #18181c;
+  --n-text-color: #f6f6f6;
   color: #f6f6f6;
   background-color: #2f2f2f;
 }
