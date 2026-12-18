@@ -1,6 +1,6 @@
 [package]
 name = "meerkat"
-version = "0.1.0"
+version = "0.1.1"
 description = "常驻状态栏的 Uptime Kuma 状态页聚合器"
 authors = ["seepine"]
 edition = "2021"
