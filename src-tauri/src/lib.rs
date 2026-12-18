@@ -128,13 +128,15 @@ pub fn run() {
                             button: MouseButton::Left,
                             button_state: MouseButtonState::Up,
                             rect,
+                            position,
                             ..
                         } => {
-                            windows::record_tray_rect(app, rect);
+                            windows::record_tray(app, rect, position);
                             windows::toggle_panel(app);
                         }
-                        TrayIconEvent::Enter { rect, .. } | TrayIconEvent::Move { rect, .. } => {
-                            windows::record_tray_rect(app, rect);
+                        TrayIconEvent::Enter { rect, position, .. }
+                        | TrayIconEvent::Move { rect, position, .. } => {
+                            windows::record_tray(app, rect, position);
                         }
                         _ => {}
                     }
