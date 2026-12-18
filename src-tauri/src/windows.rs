@@ -2,21 +2,28 @@
 
 use std::sync::Mutex;
 use std::time::{Duration, Instant};
-use tauri::{AppHandle, Manager, PhysicalPosition, Position, Rect, Size};
+use tauri::{AppHandle, Manager, Monitor, PhysicalPosition, Position, Rect, Size, WebviewWindow};
 
-/// 面板窗口相关运行时状态：最近一次托盘图标位置与失焦隐藏时间。
+/// 最近一次托盘交互的锚点：图标矩形与点击位置（物理像素）。
+#[derive(Clone, Copy)]
+struct TrayAnchor {
+    rect: Rect,
+    cursor: PhysicalPosition<f64>,
+}
+
+/// 面板窗口相关运行时状态：最近一次托盘锚点与失焦隐藏时间。
 #[derive(Default)]
 pub struct PanelState {
-    last_rect: Mutex<Option<Rect>>,
+    last_anchor: Mutex<Option<TrayAnchor>>,
     last_blur_hide: Mutex<Option<Instant>>,
 }
 
-pub fn record_tray_rect(app: &AppHandle, rect: Rect) {
+pub fn record_tray(app: &AppHandle, rect: Rect, cursor: PhysicalPosition<f64>) {
     let state = app.state::<PanelState>();
     *state
-        .last_rect
+        .last_anchor
         .lock()
-        .unwrap_or_else(|poisoned| poisoned.into_inner()) = Some(rect);
+        .unwrap_or_else(|poisoned| poisoned.into_inner()) = Some(TrayAnchor { rect, cursor });
 }
 
 pub fn record_blur_hide(app: &AppHandle) {
@@ -39,20 +46,39 @@ fn rect_physical(rect: Rect, scale: f64) -> (f64, f64, f64, f64) {
     (x, y, width, height)
 }
 
+/// 返回包含指定物理坐标的显示器。
+fn monitor_at(panel: &WebviewWindow, point: PhysicalPosition<f64>) -> Option<Monitor> {
+    let monitors = panel.available_monitors().ok()?;
+    monitors.into_iter().find(|monitor| {
+        let origin = monitor.position();
+        let size = monitor.size();
+        let (left, top) = (origin.x as f64, origin.y as f64);
+        point.x >= left
+            && point.x < left + size.width as f64
+            && point.y >= top
+            && point.y < top + size.height as f64
+    })
+}
+
 /// 显示状态栏面板并定位到托盘图标附近。
 pub fn show_panel(app: &AppHandle) {
     let Some(panel) = app.get_webview_window("panel") else {
         return;
     };
-    let last_rect = *app
+    let anchor = *app
         .state::<PanelState>()
-        .last_rect
+        .last_anchor
         .lock()
         .unwrap_or_else(|poisoned| poisoned.into_inner());
-    let monitor = panel
-        .current_monitor()
+    // 以鼠标所在屏幕为准（托盘点击与通知点击都发生在光标处）；
+    // 面板隐藏时其 current_monitor 仍是上次停留的屏幕，多屏下会把坐标夹到错误的屏幕。
+    let point = panel
+        .cursor_position()
         .ok()
-        .flatten()
+        .or_else(|| anchor.map(|anchor| anchor.cursor));
+    let monitor = point
+        .and_then(|point| monitor_at(&panel, point))
+        .or_else(|| panel.current_monitor().ok().flatten())
         .or_else(|| panel.primary_monitor().ok().flatten());
 
     if let Some(monitor) = monitor {
@@ -70,8 +96,8 @@ pub fn show_panel(app: &AppHandle) {
         let ph = panel_size.height as f64;
         let margin = 8.0 * scale;
 
-        let (left, top) = match last_rect {
-            Some(rect) => {
+        let (left, top) = match anchor {
+            Some(TrayAnchor { rect, .. }) => {
                 let (tx, ty, tw, th) = rect_physical(rect, scale);
                 let gap = 4.0 * scale;
                 let min_left = mx + margin;
